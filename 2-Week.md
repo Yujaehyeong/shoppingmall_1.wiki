@@ -6,152 +6,97 @@
 
 
 
-## 1. Sequence Diagram
+## 1. 회원관련 기능
+
+- **회원관련 기능 리스트**
+
+  - 회원가입(아이디 중복체크 포함)
+
+  - 로그인
+
+    
+
+#### 회원가입
+
+###### 시퀀스 다이어그램
+
+![íìê°ì.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8/%ED%9A%8C%EC%9B%90%EA%B4%80%EB%A0%A8/%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85.PNG?raw=true)
+
+
+
+###### 시나리오
+
+```java
+- 사용자 : 고객(비회원)
+- 기본설명 : 고객(비회원)이 회원가입을 하는 시나리오의 시퀀스 다이어그램
+- 사전 조건 : 없음
+- 흐름도
+	 * 중복체크
+	1. 회원가입페이지를 요청한다(고객)
+	2. 정적페이지로 응답하면 되기 때문에 Controller에서 바로 응답한다(시스템)
+	3. 아이디를 입력하고 아이디 중복확인을 요청한다(고객)
+	4. 서버는 전달받은 아이디를 DB의 회원테이블로 SELECT 요청한다(시스템)
+	5. 찾아온 결과를 Client로 응답한다(시스템)
+     * 회원가입
+    6. 회원가입 유효성 검사를 마치고 회원가입을 요청한다(고객)
+    7. 서버는 전달받은 회원정보를 DB의 회원테이블로 INSERT 요청한다(시스템)
+    8. 저장한 결과를 Client로 응답한다(시스템)
+```
+
+
+
+###### Swagger- URI 리스트
+
+- 아이디 중복체크
+
+  ![ìì´ëì¤ë³µì²´í¬.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/swagger/%EC%95%84%EC%9D%B4%EB%94%94%EC%A4%91%EB%B3%B5%EC%B2%B4%ED%81%AC.PNG?raw=true)
 
 - 회원가입
 
-  ### ![íìê°ì.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85.PNG?raw=true)
+  ![íìê°ì.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/swagger/%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85.PNG?raw=true)
 
+```java
+* 아이디 중복체크: 아이디를 서버로 보내 중복을 확인하는 작업으로 GET 방식으로 제공
+* 회원가입: 회원정보를 서버로 보내 DB에 저장하는 작업으로 POST방식으로 제공 
+```
 
 
-- 로그인
 
-  ![ë¡ê·¸ì¸.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EB%A1%9C%EA%B7%B8%EC%9D%B8.PNG?raw=true)
+###### JAVA - Controller 소스코드
 
+- 아이디 중복체크
 
-
-- 비회원 장바구니 담기
-
-  ![ë¹íì ì¥ë°êµ¬ëë´ê¸°.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EB%B9%84%ED%9A%8C%EC%9B%90%20%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%EB%8B%B4%EA%B8%B0.PNG?raw=true)
-
-
-
-- 회원 장바구니 담기
-
-  ![íì ì¥ë°êµ¬ë ë´ê¸°.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%ED%9A%8C%EC%9B%90%20%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%20%EB%8B%B4%EA%B8%B0.PNG?raw=true)
-
-
-
-- 비회원 주문하기
-
-  ![ë¹íì ì£¼ë¬¸íê¸°.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EB%B9%84%ED%9A%8C%EC%9B%90%20%EC%A3%BC%EB%AC%B8%ED%95%98%EA%B8%B0.PNG?raw=true)
-
-
-
-- 회원 주문하기
-
-  ![íì ì£¼ë¬¸íê¸°.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%ED%9A%8C%EC%9B%90%20%EC%A3%BC%EB%AC%B8%ED%95%98%EA%B8%B0.PNG?raw=true)
-
-
-
-
-
-------
-
-
-
-## 2. Spring 프로젝트 환경설정
-
-
-
-#### 리눅스 데이터베이스 생성 및 설정
-
-- 리눅스 데이터베이스 생성 
-
-![DBìì±.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/DB%EC%83%9D%EC%84%B1.PNG?raw=true)
-
-
-
-- 유저생성 및 DB 로컬 접속 권한 설정
-
-![ì ì ìì± ë° DB ë¡ì»¬ ì ì ê¶í ì¤ì .PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EC%9C%A0%EC%A0%80%EC%83%9D%EC%84%B1%20%EB%B0%8F%20DB%20%EB%A1%9C%EC%BB%AC%20%EC%A0%91%EC%86%8D%20%EA%B6%8C%ED%95%9C%20%EC%84%A4%EC%A0%95.PNG?raw=true)
-
-
-
-- 유저생성확인
-
-![ì ì ìì±íì¸1.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EC%9C%A0%EC%A0%80%EC%83%9D%EC%84%B1%ED%99%95%EC%9D%B81.PNG?raw=true)
-
-![ì ì ìì±íì¸2.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EC%9C%A0%EC%A0%80%EC%83%9D%EC%84%B1%ED%99%95%EC%9D%B82.PNG?raw=true)
-
-
-
-유저생성 및 DB 외부접속 권한 설정
-
-![ì ì ìì± ë° DB ì¸ë¶ì ì ê¶í ì¤ì .PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EC%9C%A0%EC%A0%80%EC%83%9D%EC%84%B1%20%EB%B0%8F%20DB%20%EC%99%B8%EB%B6%80%EC%A0%91%EC%86%8D%20%EA%B6%8C%ED%95%9C%20%EC%84%A4%EC%A0%95.PNG?raw=true)
-
-![ì ì ìì± ë° DB ì¸ë¶ì ì ê¶í ì¤ì 2.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EC%9C%A0%EC%A0%80%EC%83%9D%EC%84%B1%20%EB%B0%8F%20DB%20%EC%99%B8%EB%B6%80%EC%A0%91%EC%86%8D%20%EA%B6%8C%ED%95%9C%20%EC%84%A4%EC%A0%952.PNG?raw=true)
-
-- 권한 확인
-
-![ê¶ííì¸.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EA%B6%8C%ED%95%9C%ED%99%95%EC%9D%B8.PNG?raw=true)
-
-
-
-
-
-#### Maven 프로젝트생성 및 스프링, DB 관련 디펜던시 추가
-
-- Spring
-
-![spring dependency.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/spring%20dependency.PNG?raw=true)
-
-- maria DB
-
-![mariadb dependency.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/mariadb%20dependency.PNG?raw=true)
-
-- Spring JDBC
-
-  ![spring jdbc dependency.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/spring%20jdbc%20dependency.PNG?raw=true)
-
-- Mybatis
-
-  ![mybatis dependency.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/mybatis%20dependency.PNG?raw=true)
-
-
-------
-
-
-
-## 3. Junit Test 코드 작성 및 Controller 코드 작성
-
-
-
-#### UserController 이메일 중복확인 및 회원가입 테스트 코드
-
-- 이메일중복체크
-
-  ![ì»¨í¸ë¡¤ë¬_ì´ë©ì¼ì²´í¬.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC_%EC%9D%B4%EB%A9%94%EC%9D%BC%EC%B2%B4%ED%81%AC.PNG?raw=true)
-
-
-
-- 회원가입
-
-![ì»¨í¸ë¡¤ë¬_íìê°ì.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC_%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85.PNG?raw=true)
-
-
-
-####  Junit User 이메일 중복확인 및 회원가입 테스트 코드
-
-- 이메일 중복체크
-
-  ![Junit_ì´ë©ì¼ì¤ë³µì²´í¬íì¤í¸.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/Junit_%EC%9D%B4%EB%A9%94%EC%9D%BC%EC%A4%91%EB%B3%B5%EC%B2%B4%ED%81%AC%ED%85%8C%EC%8A%A4%ED%8A%B8.PNG?raw=true)
+  ![ì»¨í¸ë¡¤ë¬_ì´ë©ì¼ì²´í¬.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EC%86%8C%EC%8A%A4%EC%BD%94%EB%93%9C/controller/%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC_%EC%9D%B4%EB%A9%94%EC%9D%BC%EC%B2%B4%ED%81%AC.PNG?raw=true)
 
   
 
 - 회원가입
 
-  ![Junit_íìê°ìíì¤í¸.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/Junit_%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85%ED%85%8C%EC%8A%A4%ED%8A%B8.PNG?raw=true)
+  ![ì»¨í¸ë¡¤ë¬_íìê°ì.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EC%86%8C%EC%8A%A4%EC%BD%94%EB%93%9C/controller/%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC_%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85.PNG?raw=true)
+
+```java
+* 아이디 중복체크 : 클라이언트로 부터 받은 id를 UserService 객체의 checkOverlapId() 메소드의 파라미터로 넣어주면서 호출하고 중복된 값이있으면 true 없으면 false를 반환한다.
+    
+* 회원가입 : 클라이언트로 부터 받은 회원정보를 UserService 객체의 join() 메소드의 파라미터로 넣어주면서 이상없이 저장이 되었으면 true 그렇지않으면 false를 반환한다.
+```
 
 
 
-#### Junit 성공결과 및 데이터수신확인
+###### Junit - Test 소스코드
 
-- 수신데이터확인
+- 아이디 중복체크
 
-![Junit_ë°ì´í°ìì íì¸.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/Junit_%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%88%98%EC%8B%A0%ED%99%95%EC%9D%B8.PNG?raw=true)
+  ![Junit_ì´ë©ì¼ì¤ë³µì²´í¬íì¤í¸.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/JunitTest/Junit_%EC%9D%B4%EB%A9%94%EC%9D%BC%EC%A4%91%EB%B3%B5%EC%B2%B4%ED%81%AC%ED%85%8C%EC%8A%A4%ED%8A%B8.PNG?raw=true)
 
-- Junit 테스트 성공
+- 회원가입
 
-![Junit_ì±ê³µê²°ê³¼.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/Junit_%EC%84%B1%EA%B3%B5%EA%B2%B0%EA%B3%BC.PNG?raw=true)
+  ![Junit_íìê°ìíì¤í¸.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/JunitTest/Junit_%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85%ED%85%8C%EC%8A%A4%ED%8A%B8.PNG?raw=true)
+
+
+
+```java
+* 아이디 중복체크 : 서버의 GET 방식으로 설정된 URL로 요청하여 응답받은 json 타입의 데이터와 일치하는지 확인한다.
+    
+* 회원가입 : 서버의 POST 방식으로 설정된 URL로 요청하여 응답받은 json 타입의 데이터와 일치하는지 확인한다.
+```
 
