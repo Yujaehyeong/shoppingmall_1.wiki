@@ -248,7 +248,9 @@
 만약 비회원이면서 처음 장바구니담기를 한 경우라면 쿠키를 생성한후에 put()메소드를 호출한다.
 	# HandlerMethodArgumentResolver를 이용하여 Session객체 주입으로 구현할예정
     
-* 회원 / 비회원 장바구니페이지 보기 : 클라이언트가 장바구니 페이지를 요청하면 회원일 경우는 회원아이디, 비회원일 경우는 쿠키아이디를 CartService의 getProductListInCartByUserId() 메소드의 파라미터로 넣어주면서 호출하고 결과로 받은 Product의 목록을 클라이언트에게 보낸다.
+* 회원 / 비회원 장바구니페이지 보기 : 클라이언트가 장바구니 페이지를 요청하면 회원일 경우는 회원아이디,
+비회원일 경우는 쿠키아이디를 CartService의 getProductListInCartByUserId() 메소드의 파라미터로 넣어주면서 
+호출하고 결과로 받은 Product의 목록을 클라이언트에게 보낸다.
     # HandlerMethodArgumentResolver를 이용하여 Session객체 주입으로 구현할예정
 ```
 
