@@ -189,12 +189,16 @@
 
 ​	![íì ì¥ë°êµ¬ë ë´ê¸°.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8/%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88/%ED%9A%8C%EC%9B%90%20%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%20%EB%8B%B4%EA%B8%B0.PNG?raw=true)
 
+![ë¹íì ì¥ë°êµ¬ëë´ê¸°.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8/%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88/%EB%B9%84%ED%9A%8C%EC%9B%90%20%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%EB%8B%B4%EA%B8%B0.PNG?raw=true)
+
+
+
 ###### 시나리오
 
 ```java
-- 사용자 : 고객(회원)
+- 사용자 : 고객(회원) / 고객(비회원)
 - 기본설명 : 고객(회원)이 회원가입을 하는 시나리오의 시퀀스 다이어그램
-- 사전 조건 : 로그인
+- 사전 조건 : 고객(회원) - 로그인 / 고객(비회원) - 없음
 - 흐름도
    * 장바구니담기
     1. 장바구니 담기를 요청한다(고객)
@@ -280,3 +284,5 @@
 - **주문관련 기능 리스트**
   - 회원 주문하기
   - 비회원 주문하기
+
+
