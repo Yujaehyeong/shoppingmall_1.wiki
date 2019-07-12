@@ -173,3 +173,110 @@
  응답받은 json 타입의 데이터와 일치하는지 확인한다.
 ```
 
+
+
+## 2. 장바구니관련 기능
+
+- **장바구니관련 기능 리스트**
+  - 회원 장바구니담기(+장바구니 페이지보기)
+  - 비회원 장바구니담기(+장바구니 페이지보기)
+
+
+
+#### 회원 장바구니담기(+장바구니 목록보기)
+
+###### 시퀀스 다이어그램
+
+​	![íì ì¥ë°êµ¬ë ë´ê¸°.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8/%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88/%ED%9A%8C%EC%9B%90%20%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%20%EB%8B%B4%EA%B8%B0.PNG?raw=true)
+
+###### 시나리오
+
+```java
+- 사용자 : 고객(회원)
+- 기본설명 : 고객(회원)이 회원가입을 하는 시나리오의 시퀀스 다이어그램
+- 사전 조건 : 로그인
+- 흐름도
+   * 장바구니담기
+    1. 장바구니 담기를 요청한다(고객)
+    2. 서버는 전달받은 상품번호와 세션에서 추출한 회원id를 DB의 장바구니테이블로 INSERT 요청한다(시스템)
+    3. 장바구니 등록성공 메세지를 응답한다(시스템)
+   * 장바구니 목록보기
+    4. 장바구니 페이지를 요청한다(고객)
+    5. 세션에서 추출한 회원 id를 DB의 장바구니테이블로 SELECT 요청한다(시스템)
+    6. 서버는 클라이언트로 장바구니 목록을 응답한다(시스템)
+```
+
+
+
+###### Swagger- URL 리스트
+
+- 장바구니담기
+
+  ![ì¥ë°êµ¬ëë´ê¸°.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/swagger/%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%EB%8B%B4%EA%B8%B0.PNG?raw=true)
+
+- 장바구니페이지 보기
+
+  ![ì¥ë°êµ¬ëëª©ë¡ë³´ê¸°.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/swagger/%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%EB%AA%A9%EB%A1%9D%EB%B3%B4%EA%B8%B0.PNG?raw=true)
+
+```java
+* 장바구니담기 : 상품정보를 서버로 보내 장바구니 담기를 하는 작업으로 POST 방식으로 제공
+* 장바구니목록보기 : 장바구니 페이지를 서버로 요청하여 DB에서 장바구니 상품리스트를 찾아와서 응답하는 작업으로 GET 방식으로 제공
+```
+
+
+
+###### JAVA - Controller 소스코드(회원 / 비회원 장바구니담기 & 장바구니페이지보기)
+
+- 회원 / 비회원 장바구니담기
+
+  ![ì»¨í¸ë¡¤ë¬_ì¥ë°êµ¬ëë´ê¸°.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EC%86%8C%EC%8A%A4%EC%BD%94%EB%93%9C/controller/%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC_%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%EB%8B%B4%EA%B8%B0.PNG?raw=true)
+
+
+
+- 회원 / 비회원 장바구니 페이지보기
+
+  ![ì»¨í¸ë¡¤ë¬_ì¥ë°êµ¬ëëª©ë¡ë³´ê¸°.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/%EC%86%8C%EC%8A%A4%EC%BD%94%EB%93%9C/controller/%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC_%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%EB%AA%A9%EB%A1%9D%EB%B3%B4%EA%B8%B0.PNG?raw=true)
+
+```java
+* 회원 / 비회원 장바구니담기 : 클라이언트로 부터 상품번호와 상품개수를 받아서 CartVo 객체에 저장하고 
+회원일 경우는 회원아이디, 비회원일 경우는 쿠키아이디를 CartVo객체에 저장한다. 그런후에 CartService 
+객체의 put() 메소드에 파라미터로 CartVo를 넣어주면서 호출하고 그에 대한 결과를 클라이언트로 보낸다. 
+만약 비회원이면서 처음 장바구니담기를 한 경우라면 쿠키를 생성한후에 put()메소드를 호출한다.
+	# HandlerMethodArgumentResolver를 이용하여 Session객체 주입으로 구현할예정
+    
+* 회원 / 비회원 장바구니페이지 보기 : 클라이언트가 장바구니 페이지를 요청하면 회원일 경우는 회원아이디, 비회원일 경우는 쿠키아이디를 CartService의 getProductListInCartByUserId() 메소드의 파라미터로 넣어주면서 호출하고 결과로 받은 Product의 목록을 클라이언트에게 보낸다.
+    # HandlerMethodArgumentResolver를 이용하여 Session객체 주입으로 구현할예정
+```
+
+
+
+###### Junit - Test 소스코드
+
+- 장바구니담기
+
+  ![Junit_ì¥ë°êµ¬ëë´ê¸°.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/2week/JunitTest/Junit_%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%EB%8B%B4%EA%B8%B0.PNG?raw=true)
+
+
+
+```java
+* 장바구니담기 : POST 방식으로 설정된 URL로 회원정보가 저장되어있는 세션객체를 담아서 서버로 요청한다. 
+그런다음 응답받은 json 타입의 데이터와 일치하는지 확인한다.
+```
+
+
+
+
+
+------
+
+
+
+
+
+
+
+## 3. 주문관련 기능
+
+- **주문관련 기능 리스트**
+  - 회원 주문하기
+  - 비회원 주문하기
