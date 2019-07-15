@@ -47,7 +47,7 @@
     - "message" : "아이디를 다시입력 해주세요!! 아이디는 4-12자 영어로만 이루어져야 합니다."
     - "data" : null
 
-- 동작코드
+- **동작코드**
 
   - UserAPIController.java
 
@@ -67,7 +67,7 @@
 
 
 
-- TC CODE 
+- **TC CODE** 
 
   - UserControllerTest.java
 
