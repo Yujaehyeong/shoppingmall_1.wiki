@@ -8,15 +8,9 @@
 
 
 
-## 1. 회원관련 기능
+## 1.회원관련 기능
 
-- **회원관련 기능 리스트**
 
-  - 회원가입(아이디 중복체크 포함)
-
-  - 로그인
-
-    
 
 #### 아이디 중복체크 API
 
@@ -90,4 +84,3 @@
   - 실패결과(유효성검사)
 
     ![junit_ìì´ëì¤ë³µì²´í¬ê²°ê³¼_ì¤í¨.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/3week/junit/junit_%EC%95%84%EC%9D%B4%EB%94%94%EC%A4%91%EB%B3%B5%EC%B2%B4%ED%81%AC%EA%B2%B0%EA%B3%BC_%EC%8B%A4%ED%8C%A8.PNG?raw=true)
-
