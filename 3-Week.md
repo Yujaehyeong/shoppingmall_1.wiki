@@ -170,3 +170,100 @@
 
     ![junit_íìê°ì_ì¤í¨2.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/3week/junit/junit_%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85_%EC%8B%A4%ED%8C%A82.PNG?raw=true)
 
+
+
+------
+
+
+
+#### 로그인 API
+
+- **Request**
+
+  - POST
+  - PARAMETER
+    - userVo = 회원아이디, 패스워드가 담긴 객체
+
+- **Response**
+
+  - 200: 성공
+
+    - "result" : "success"
+
+    - "message" : null
+
+    - "data" : {
+
+      ​	 "id" : 회원아이디,
+      ​    "email" : null,
+      ​    "password" : null,
+      ​    "name" : 회원이름,
+      ​    "birth" : null,
+      ​    "contact" : null,
+      ​    "gender" : null,
+      ​    "withdrawal" : false
+
+      }
+
+  - 400: 실패 -  로그인실패
+
+    - "result" : "fail"
+
+    - "message" : "아이디와 비밀번호를 확인하세요."
+
+    - "data" : null
+
+      
+
+  - 400: 실패 -  유효성검사
+
+    - "result" : "fail"
+
+    - "message" : "아이디를 다시입력 해주세요!! 아이디는 4-12자 영어로만 이루어져야 합니다."
+
+    - "data" : null
+
+      
+
+- **동작코드**
+
+  - UserAPIController.java
+
+    ![ì»¨í¸ë¡¤ë¬_ë¡ê·¸ì¸.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/3week/%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC/%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC_%EB%A1%9C%EA%B7%B8%EC%9D%B8.PNG?raw=true)
+
+  
+
+  
+
+  - UserVo.java
+
+    
+
+    
+
+    
+
+
+
+- **TC CODE** 
+
+  - UserControllerTest.java
+
+    ![junit_ë¡ê·¸ì¸.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/3week/junit/junit_%EB%A1%9C%EA%B7%B8%EC%9D%B8.PNG?raw=true)
+
+  - 성공결과
+
+    ![junit_ë¡ê·¸ì¸_ì±ê³µ.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/3week/junit/junit_%EB%A1%9C%EA%B7%B8%EC%9D%B8_%EC%84%B1%EA%B3%B5.PNG?raw=true)
+
+  - 실패결과(로그인 실패)
+
+    ![junit_ë¡ê·¸ì¸_ì¤í¨.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/3week/junit/junit_%EB%A1%9C%EA%B7%B8%EC%9D%B8_%EC%8B%A4%ED%8C%A8.PNG?raw=true)
+
+  - 실패결과(유효성검사)
+
+    ![junit_ë¡ê·¸ì¸_ì¤í¨2.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/3week/junit/junit_%EB%A1%9C%EA%B7%B8%EC%9D%B8_%EC%8B%A4%ED%8C%A82.PNG?raw=true)
+
+
+
+------
+
