@@ -87,44 +87,43 @@
 - **Response**
 
   - 200: 성공
-
     - "result" : "success"
-
     - "message" : null
-
-    - "data" : {
-
-        "result" : "success",
-        "message" : null,
-        "data" : [ {
-          "no" : null,
-          "code" : 진열상품코드,
-          "option" : 옵션,
-          "amount" : 수량,
-          "stockCheck" : "Y"/"N",
-          "additionalFee" : 추가요금,
-          "productVo" : {
-            "no" : 상품번호,
-            "code" : 상품코드,
-            "name" : null,
-            "material" : null,
-            "description" : null,
-            "detailDescription" : null,
-            "supplyPrice" : 0,
-            "consumerPrice" : 소비자가격,
-            "manufacturer" : null,
-            "supplier" : null,
-            "home" : null,
-            "restockCheck" : null,
-            "purchaseCount" : null,
-            "displayCheck" : null,
-            "saleCheck" : null,
-            "hits" : null,
-            "preferenceScore" : 0,
-            "postPriority" : 0,
-            "categoryNo" : null
+    - "data" : [ {
+          "no" : 장바구니번호,
+          "amount" : 상품수량,
+          "userId" : null,
+          "displayedProductNo" : null,
+          "displayedProduct" : {
+            "no" : null,
+            "code" : "진열상품코드",
+            "option" : "진열상품옵션",
+            "amount" : 진열상품수량,
+            "stockCheck" : "Y" / "N",
+            "additionalFee" : 0,
+            "productVo" : {
+              "no" : 상품번호,
+              "code" : "상품코드",
+              "name" : null,
+              "material" : null,
+              "description" : null,
+              "detailDescription" : null,
+              "supplyPrice" : 0,
+              "consumerPrice" : 상품소비자가격,
+              "manufacturer" : null,
+              "supplier" : null,
+              "home" : null,
+              "restockCheck" : null,
+              "purchaseCount" : null,
+              "displayCheck" : null,
+              "saleCheck" : null,
+              "hits" : null,
+              "preferenceScore" : 0,
+              "postPriority" : 0,
+              "categoryNo" : null
+            }
           }
-       }
+        }]
 
 - **동작코드**
 
@@ -183,8 +182,8 @@
 - **Request**
   - PUT
   - PARAMETER
-    - cartId : 장바구니 아이디
-    - amount : 진열상품수량
+    - "cartId" : 장바구니 아이디
+    - "amount" : 진열상품수량
 - **Response**
   - 200: 성공
     - "result" : "success"
