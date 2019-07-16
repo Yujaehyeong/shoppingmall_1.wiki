@@ -183,8 +183,8 @@
 - **Request**
   - PUT
   - PARAMETER
-    - "cartId" : 장바구니 아이디
-    - "amount" : 진열상품수량
+    - cartId : 장바구니 아이디
+    - amount : 진열상품수량
 - **Response**
   - 200: 성공
     - "result" : "success"
