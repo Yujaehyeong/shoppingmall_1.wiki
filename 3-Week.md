@@ -15,8 +15,9 @@
 #### 아이디 중복체크 API
 
 - **Request**
+
   - GET
-  - PRAMETER
+  - PARAMETER
     - id = 중복을 확인할 사용자ID
 
 - **Response**
@@ -84,3 +85,84 @@
   - 실패결과(유효성검사)
 
     ![junit_ìì´ëì¤ë³µì²´í¬ê²°ê³¼_ì¤í¨.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/3week/junit/junit_%EC%95%84%EC%9D%B4%EB%94%94%EC%A4%91%EB%B3%B5%EC%B2%B4%ED%81%AC%EA%B2%B0%EA%B3%BC_%EC%8B%A4%ED%8C%A8.PNG?raw=true)
+
+
+
+#### 회원가입 API
+
+- **Request**
+
+  - POST
+  - PARAMETER
+    - userVo = 회원정보가 담긴 객체
+
+- **Response**
+
+  - 200: 성공
+
+    - "result" : "success"
+
+    - "message" : null
+
+    - "data" : true
+
+      
+
+  - 400: 실패 -  회원가입실패
+
+    - "result" : "fail"
+
+    - "message" : "회원가입에 실패하였습니다."
+
+    - "data" : null
+
+      
+
+  - 400: 실패 -  유효성검사
+
+    - "result" : "fail"
+
+    - "message" : defaultMessage()
+
+    - "data" : null
+
+      
+
+- **동작코드**
+
+  - UserAPIController.java
+
+    ![ì»¨í¸ë¡¤ë¬_íìê°ì.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/3week/%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC/%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC_%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85.PNG?raw=true)
+
+  
+
+  
+
+  - UserVo.java
+
+    ![UserVo.class.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/3week/valid/UserVo.class.PNG?raw=true)
+
+    
+
+    
+
+
+
+- **TC CODE** 
+
+  - UserControllerTest.java
+
+    ![junit_íìê°ì.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/3week/junit/junit_%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85.PNG?raw=true)
+
+  - 성공결과
+
+    ![junit_íìê°ì_ì±ê³µ.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/3week/junit/junit_%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85_%EC%84%B1%EA%B3%B5.PNG?raw=true)
+
+  - 실패결과(회원가입 실패)
+
+    ![junit_íìê°ì_ì¤í¨.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/3week/junit/junit_%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85_%EC%8B%A4%ED%8C%A8.PNG?raw=true)
+
+  - 실패결과(유효성검사)
+
+    ![junit_íìê°ì_ì¤í¨2.PNG](https://github.com/Yujaehyeong/shoppingmall_1/blob/master/3week/junit/junit_%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85_%EC%8B%A4%ED%8C%A82.PNG?raw=true)
+
