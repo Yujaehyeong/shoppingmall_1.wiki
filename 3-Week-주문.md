@@ -197,7 +197,7 @@
 
   - GET
   - PARAMETER
-    - userId = 주문자ID
+    - userId = 주문자 아이디
 
 - **Response**
 
@@ -230,7 +230,7 @@
 
   - GET
   - PARAMETER
-    - orderId = 주문ID
+    - orderNo = 주문번호
 
   - 200: 성공
     - "result" : "success"
