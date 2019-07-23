@@ -18,7 +18,7 @@
 
   - POST
   - PARAMETER
-  - orderVo = 주문객체
+    - orderVo = 주문객체
 
 - **Response**
 
@@ -39,13 +39,13 @@
   ```java
   @ApiOperation(value = "주문하기")
   	@RequestMapping(value="/add", method=RequestMethod.POST)
-  	public JSONResult add(@RequestBody OrderVo orderVo) {
+  public JSONResult add(@RequestBody OrderVo orderVo) {
   		
-  		System.out.println(orderVo);
+  	System.out.println(orderVo);
   		boolean orderAddResult = OrderService.add(orderVo);
-  		
+  	
   		return JSONResult.success(orderAddResult);
-  	}
+  }
   ```
 
   
@@ -78,15 +78,15 @@
     ```java
     @Test
     	public void putOrderTest() throws Exception {
-    		
+    	
     		OrderVo orderVo = new OrderVo();
-    		orderVo.setNo(1L);
+    	orderVo.setNo(1L);
     		orderVo.setOrderNo("ASD123213");
-    		orderVo.setTitle("절개나시티 외 3개의 상품");
+    	orderVo.setTitle("절개나시티 외 3개의 상품");
     		orderVo.setDescription("절개나시티및  반팔티 청바지등");
-    		orderVo.setDestination("서울시 관악구 봉천로 13길 1");
+    	orderVo.setDestination("서울시 관악구 봉천로 13길 1");
     		orderVo.setDetailAddress("105동 2103호");
-    		orderVo.setPostalCode("380-1231");
+    	orderVo.setPostalCode("380-1231");
     		orderVo.setRequirement("빠른배송 부탁드립니다.");
     		orderVo.setPhoneNumber("010-7754-3213");
     		orderVo.setContact("010-7653-1141");
@@ -197,28 +197,111 @@
 
   - GET
   - PARAMETER
-    - userId = 주문자 아이디
+    - userId = 주문자ID
 
 - **Response**
 
   - 200: 성공
-
     - "result" : "success"
-
-    - "message" : null
-
-    - "data" : true
-
-      
+  - "message" : null
+    - "data" : [ {
+      "no" : 4,
+          "orderNo" : 주문번호,
+        "title" : "주문 제목",
+          "description" : null,
+          "destination" : null,
+          "detailAddress" : null,
+          "postalCode" : null,
+          "requirement" : null,
+          "phoneNumber" : null,
+          "contact" : null,
+          "email" : null,
+          "password" : null,
+          "orderStatus" : "주문",
+          "orderDate" : "주문날짜",
+          "refundBank" : null,
+          "refundAccount" : null,
+          "totalPrice" : 총가격,
+          "deliverStatus" : null,
+          "deliverNumber" : null,
+          "trackingNumber" : null,
+          "completeDeliverDate" : null,
+          "userId" : null,
+          "orderProductVos" : null
+        }]
 
 - **동작코드**
 
   - OrderAPIController.java
-  - OrderService.java
+
+  ```java
+  	@ApiOperation(value = "주문목록")
+  	@RequestMapping(value="/list/{userId}", method=RequestMethod.GET)
+  	public JSONResult add(@PathVariable String userId) {
+  		
+  		List<OrderVo> orderAddResult = OrderService.getOrderListByUserId(userId);
+  		
+  		return JSONResult.success(orderAddResult);
+  	}
+  ```
+
+  
 
 - **TC CODE** 
+
   - OrderControllerTest.java
-  - 성공결과
+
+  ```java
+  	@Test
+  	public void getOrderListTest() throws Exception {
+  		
+  		String userId = "hgdkkk";
+  		
+  		ResultActions resultActions = mockMvc.perform(
+  				get("/order/list/{userId}", userId)
+  				.contentType(MediaType.APPLICATION_JSON));
+  		
+  		resultActions.andExpect(status().isOk()).andDo(print())
+  				.andExpect(jsonPath("$.result", is("success")));
+  	}
+  ```
+
+  
+
+- 성공결과
+
+  ```json
+  Body = {
+    "result" : "success",
+    "message" : null,
+    "data" : [ {
+      "no" : 4,
+      "orderNo" : "ASD123213",
+      "title" : "절개나시티 외 3개의 상품",
+      "description" : null,
+      "destination" : null,
+      "detailAddress" : null,
+      "postalCode" : null,
+      "requirement" : null,
+      "phoneNumber" : null,
+      "contact" : null,
+      "email" : null,
+      "password" : null,
+      "orderStatus" : "주문",
+      "orderDate" : "2019-07-22 14:00:47.0",
+      "refundBank" : null,
+      "refundAccount" : null,
+      "totalPrice" : 78500,
+      "deliverStatus" : null,
+      "deliverNumber" : null,
+      "trackingNumber" : null,
+      "completeDeliverDate" : null,
+      "userId" : null,
+      "orderProductVos" : null
+    }]
+  ```
+
+  
 
 ------
 
@@ -228,23 +311,170 @@
 
 - **Request**
 
-  - GET
+- GET
+
   - PARAMETER
     - orderNo = 주문번호
 
-  - 200: 성공
-    - "result" : "success"
-    - "message" : null
-    - "data" : true
+- 200: 성공
+
+  - "result" : "success"
+  - "message" : null
+  - "data" : {
+        "no" : 1,
+        "orderNo" : null,
+        "title" : "주문제목,
+        "description" : "주문설명,
+        "destination" : "배송지,
+        "detailAddress" : "상세주소",
+        "postalCode" : "우편번호",
+        "requirement" : "요구사항",
+        "phoneNumber" : "핸드폰번호",
+        "contact" : "연락처",
+        "email" : "이메일",
+        "password" : null,
+        "orderStatus" : "주문상태",
+        "orderDate" : "주문날짜",
+        "refundBank" : "환불은행",
+        "refundAccount" : "환불계좌",
+        "totalPrice" : 총가격,
+        "deliverStatus" : "배송상태",
+        "deliverNumber" : null,
+        "trackingNumber" : "송장번호",
+        "completeDeliverDate" : null,
+        "userId" : "주문자아이디",
+        "orderProducts" : [ {
+          "orderNo" : 주문번호,
+          "displayedProductNo" : 주문상품번호,
+          "amount" : 수량,
+          "price" : 50000,
+          "displayedProductVo" : {
+            "no" : null,
+            "code" : "진열상품코드",
+            "name" : "진열상품명",
+            "option" : "진열상품옵션",
+            "mainImagePath" : "대표이미지저장경로",
+            "amount" : 0,
+            "stockCheck" : null,
+            "additionalFee" : 추가비용,
+            "price" : 진열상품가격,
+            "productVo" : null,
+            "productNo" : 상품번호
+          }
+        } ]
+      }
 
 - **동작코드**
 
   - OrderAPIController.java
-  - OrderService.java
+
+  ```java
+  @ApiOperation(value = "주문상세보기")
+  	@RequestMapping(value="/{orderNo}", method=RequestMethod.GET)
+  	public JSONResult add(@PathVariable Long orderNo) {
+  		
+  		OrderVo orderVo = OrderService.getOrderByOrderNo(orderNo);
+  		
+  		return JSONResult.success(orderVo);
+  	}
+  ```
+
+  
+
+  
 
 - **TC CODE** 
+
   - OrderControllerTest.java
-  - 성공결과
+
+  ```java
+  	@Test
+  	public void getOrderDetailTest() throws Exception {
+  
+  		Long orderNo = 1L;
+  
+  		ResultActions resultActions = mockMvc
+  				.perform(get("/order/{orderNo}", orderNo)
+  						.contentType(MediaType.APPLICATION_JSON));
+  
+  		resultActions
+  		.andExpect(status().isOk())
+  		.andDo(print())
+  		.andExpect(jsonPath("$.result", is("success")));
+  ```
+
+  
+
+- 성공결과
+
+  ```json
+  Body = {
+    "result" : "success",
+    "message" : null,
+    "data" : {
+      "no" : 1,
+      "orderNo" : null,
+      "title" : "절개나시티 외 3개의 상품",
+      "description" : "절개나시티및  반팔티 청바지등",
+      "destination" : "서울시 관악구 봉천로 13길 1",
+      "detailAddress" : "105동 2103호",
+      "postalCode" : "380-1231",
+      "requirement" : "빠른배송 부탁드립니다.",
+      "phoneNumber" : "010-7754-3213",
+      "contact" : "010-7653-1141",
+      "email" : "abc@naver.com",
+      "password" : null,
+      "orderStatus" : "주문",
+      "orderDate" : "2019-07-19 16:49:15.0",
+      "refundBank" : "기업은행",
+      "refundAccount" : "11085631432",
+      "totalPrice" : 78500,
+      "deliverStatus" : "배송준비중",
+      "deliverNumber" : null,
+      "trackingNumber" : "S704549545123",
+      "completeDeliverDate" : null,
+      "userId" : "hgdkkk",
+      "orderProducts" : [ {
+        "orderNo" : 1,
+        "displayedProductNo" : 1,
+        "amount" : 2,
+        "price" : 50000,
+        "displayedProductVo" : {
+          "no" : null,
+          "code" : "P001PKT23BKL",
+          "name" : "절개나시티",
+          "option" : "블랙/L",
+          "mainImagePath" : "d:/shop/top/abc",
+          "amount" : 0,
+          "stockCheck" : null,
+          "additionalFee" : 0,
+          "price" : 36000,
+          "productVo" : null,
+          "productNo" : 1
+        }
+      }, {
+        "orderNo" : 1,
+        "displayedProductNo" : 2,
+        "amount" : 1,
+        "price" : 38000,
+        "displayedProductVo" : {
+          "no" : null,
+          "code" : "P001PKT23BKM",
+          "name" : "기본반바지",
+          "option" : "블랙/M",
+          "mainImagePath" : "d:/shop/bottom/abc",
+          "amount" : 0,
+          "stockCheck" : null,
+          "additionalFee" : 0,
+          "price" : 35000,
+          "productVo" : null,
+          "productNo" : 2
+        }
+      } ]
+    }
+  ```
+
+  
 
 ------
 
