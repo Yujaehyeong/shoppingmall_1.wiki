@@ -237,7 +237,7 @@
   ```java
   	@ApiOperation(value = "주문목록")
   	@RequestMapping(value="/list/{userId}", method=RequestMethod.GET)
-  	public JSONResult add(@PathVariable String userId) {
+  	public JSONResult list(@PathVariable String userId) {
   		
   		List<OrderVo> orderAddResult = OrderService.getOrderListByUserId(userId);
   		
@@ -371,7 +371,7 @@
   ```java
   @ApiOperation(value = "주문상세보기")
   	@RequestMapping(value="/{orderNo}", method=RequestMethod.GET)
-  	public JSONResult add(@PathVariable Long orderNo) {
+  	public JSONResult detail(@PathVariable Long orderNo) {
   		
   		OrderVo orderVo = OrderService.getOrderByOrderNo(orderNo);
   		
