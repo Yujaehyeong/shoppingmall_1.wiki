@@ -20,7 +20,7 @@
 
   - POST
   - PARAMETER
-    - ProductVo= 상품객체
+    - ProductVo = 상품객체
 
 - **Response**
 
@@ -47,6 +47,42 @@
   		return JSONResult.success(addResult);
   	}
   ```
+
+  
+
+  - ProductService.java
+
+  ```java
+  public boolean add(ProductVo productVo) {
+  		
+  		Long recentlyProductNo = productDao.insertProduct(productVo);
+  		
+  		for (DisplayedProductVo displayedProductVo : productVo.getDisplayedProducts()) {
+  			displayedProductVo.setProductNo(recentlyProductNo);
+  			int insertResult = productDao.insertDisplayedProduct(displayedProductVo);
+  			
+  			if(1!=insertResult) return false;
+  		}
+  		
+  		for (OptionVo optionVo : productVo.getOptions()) {
+  			optionVo.setProductNo(recentlyProductNo);
+  			int insertResult = productDao.insertOption(optionVo);
+  			
+  			if(1!=insertResult) return false;
+  		}
+  		
+  		for (ProductImage image : productVo.getProductImages()) {
+  			image.setProductNo(recentlyProductNo);
+  			int insertResult = productDao.insertImage(image);
+  			
+  			if(1!=insertResult) return false;
+  		}
+  		
+  		return true;
+  	}
+  ```
+
+  
 
 - **TC CODE** 
 
