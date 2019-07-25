@@ -55,24 +55,26 @@
   ```java
   public boolean add(ProductVo productVo) {
   		
-  		Long recentlyProductNo = productDao.insertProduct(productVo);
+  		int productInsertResult = productDao.insertProduct(productVo);
+  		
+  		if(productInsertResult != 1) return false;
   		
   		for (DisplayedProductVo displayedProductVo : productVo.getDisplayedProducts()) {
-  			displayedProductVo.setProductNo(recentlyProductNo);
+  			displayedProductVo.setProductNo(productVo.getNo());
   			int insertResult = productDao.insertDisplayedProduct(displayedProductVo);
   			
   			if(1!=insertResult) return false;
   		}
   		
   		for (OptionVo optionVo : productVo.getOptions()) {
-  			optionVo.setProductNo(recentlyProductNo);
+  			optionVo.setProductNo(productVo.getNo());
   			int insertResult = productDao.insertOption(optionVo);
   			
   			if(1!=insertResult) return false;
   		}
   		
   		for (ProductImage image : productVo.getProductImages()) {
-  			image.setProductNo(recentlyProductNo);
+  			image.setProductNo(productVo.getNo());
   			int insertResult = productDao.insertImage(image);
   			
   			if(1!=insertResult) return false;
@@ -82,7 +84,7 @@
   	}
   ```
 
-  
+
 
 - **TC CODE** 
 
