@@ -12,9 +12,7 @@
 
 
 
-### 상품(상품, 진열상품, 옵션, 이미지) 추가하기 API
-
-#### 상품추가하기
+#### 상품(상품, 진열상품, 옵션, 이미지) 추가하기 API
 
 - **Request**
 
@@ -137,6 +135,7 @@
       "result" : "success",
       "message" : null,
       "data" : true
+    }
     ```
 
     
@@ -388,6 +387,236 @@
 
   - PARAMETER
     - ProductVo = 상품객체
+
+- 200: 성공
+
+  - "result" : "success"
+  - "message" : null
+  - "data" : true
+        
+
+- **동작코드**
+
+  - ProductAPIController.java
+
+  ```java
+  @ApiOperation(value = "상품수정하기")
+  	@RequestMapping(value="/modify", method=RequestMethod.PUT)
+  	public JSONResult modify(@RequestBody ProductVo productVo) {
+  		boolean modifyResult = productService.modify(productVo);
+  		return JSONResult.success(modifyResult);
+  	}
+  ```
+
+  
+
+- **TC CODE** 
+
+  - ProductControllerTest.java
+
+  ```java
+  @Test
+  	public void modifyProductTest() throws Exception {
+  
+  		ProductVo productVo = new ProductVo();
+  		productVo.setNo(38L);
+  		productVo.setCode("P001TBT");
+  		productVo.setName("투버튼자켓");
+  		productVo.setMaterial("캐시미어 100%");
+  		productVo.setDescription("!@#@!#@!");
+  		productVo.setDetailDescription("detail!@#!#!@");
+  		productVo.setSupplyPrice(43000);
+  		productVo.setConsumerPrice(25000);
+  		productVo.setManufacturer("나이스"); 
+  		productVo.setSupplier("나이스");
+  		productVo.setHome("미국");
+  		productVo.setManufactureDate("2019-07-21");
+  		productVo.setRestockCheck("N");
+  		productVo.setPurchaseCount(126L);
+  		productVo.setDisplayCheck("Y");
+  		productVo.setSaleCheck("Y");
+  		productVo.setHits(219L);
+  		productVo.setPreferenceScore(9);
+  		productVo.setPostPriority(0);
+  		productVo.setCategoryNo(1L);
+  		
+  		
+  		ResultActions resultActions = mockMvc
+  				.perform(put("/product/modify", productVo)
+  						.contentType(MediaType.APPLICATION_JSON)
+  						.content(new Gson().toJson(productVo)));
+  		
+  		resultActions.andExpect(status().isOk())
+  		.andDo(print())
+  		.andExpect(jsonPath("$.result", is("success")));
+  		
+  	}
+  ```
+
+  
+
+- 성공결과
+
+  ```json
+  Body = {
+    "result" : "success",
+    "message" : null,
+    "data" : true
+  }
+  ```
+
+  
+
+------
+
+
+
+#### 상품이미지 추가하기 API
+
+- **Request**
+
+- POST
+
+  - PARAMETER
+    - productImage = 상품이미지객체
+
+- 200: 성공
+
+  - "result" : "success"
+  - "message" : null
+  - "data" : true
+        
+
+- **동작코드**
+
+  - ProductAPIController.java
+
+  ```java
+  
+  ```
+
+  
+
+- **TC CODE** 
+
+  - ProductControllerTest.java
+
+  ```java
+  
+  ```
+
+  
+
+- 성공결과
+
+  ```json
+  
+  ```
+
+  
+
+------
+
+#### 상품이미지 삭제하기 API
+
+- **Request**
+
+- DELETE
+
+  - PARAMETER
+    - imageNo = 상품이미지번호
+
+- 200: 성공
+
+  - "result" : "success"
+  - "message" : null
+  - "data" : true
+        
+
+- **동작코드**
+
+  - ProductAPIController.java
+
+  ```java
+  
+  ```
+
+  
+
+- **TC CODE** 
+
+  - ProductControllerTest.java
+
+  ```java
+  
+  ```
+
+  
+
+- 성공결과
+
+  ```json
+  
+  ```
+
+  
+
+------
+
+#### 상품옵션 추가하기 API
+
+- **Request**
+
+- POST
+
+  - PARAMETER
+    - optionVo = 상품옵션객체
+
+- 200: 성공
+
+  - "result" : "success"
+  - "message" : null
+  - "data" : true
+        
+
+- **동작코드**
+
+  - ProductAPIController.java
+
+  ```java
+  
+  ```
+
+  
+
+- **TC CODE** 
+
+  - ProductControllerTest.java
+
+  ```java
+  
+  ```
+
+  
+
+- 성공결과
+
+  ```json
+  
+  ```
+
+  
+
+------
+
+#### 상품옵션 삭제하기 API
+
+- **Request**
+
+- DELETE
+
+  - PARAMETER
+    - imageNo = 상품이미지번호
 
 - 200: 성공
 
