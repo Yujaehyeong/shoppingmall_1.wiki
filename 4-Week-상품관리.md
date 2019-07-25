@@ -235,16 +235,15 @@
 
   ```java
   	@Test
-  	public void getOrderListTest() throws Exception {
-  		
-  		String userId = "hgdkkk";
-  		
-  		ResultActions resultActions = mockMvc.perform(
-  				get("/order/list/{userId}", userId)
-  				.contentType(MediaType.APPLICATION_JSON));
-  		
-  		resultActions.andExpect(status().isOk()).andDo(print())
-  				.andExpect(jsonPath("$.result", is("success")));
+  	public void getProductTest() throws Exception {
+  
+  		Long productNo = 1L;
+  
+  		ResultActions resultActions = mockMvc
+  				.perform(get("/product/{productNo}", productNo).contentType(MediaType.APPLICATION_JSON));
+  
+  		resultActions.andExpect(status().isOk()).andDo(print()).andExpect(jsonPath("$.result", is("success")));
+  
   	}
   ```
 
@@ -338,7 +337,13 @@
   - ProductAPIController.java
 
   ```java
-  
+  @ApiOperation(value = "상품삭제하기")
+  	@RequestMapping(value="/remove/{productNo}", method=RequestMethod.DELETE)
+  	public JSONResult remove(@PathVariable Long productNo) {
+  		
+  		boolean removeResult = productService.remove(productNo);
+  		return JSONResult.success(removeResult);
+  	}
   ```
 
   
@@ -348,7 +353,16 @@
   - ProductControllerTest.java
 
   ```java
+  @Test
+  	public void removeProductTest() throws Exception {
   
+  		Long productNo = 41L;
+  		ResultActions resultActions = mockMvc
+  				.perform(delete("/product/remove/{productNo}", productNo).contentType(MediaType.APPLICATION_JSON));
+  		
+  		resultActions.andExpect(status().isOk()).andDo(print()).andExpect(jsonPath("$.result", is("success")));
+  
+  	}
   ```
 
   
@@ -356,7 +370,10 @@
 - 성공결과
 
   ```json
-  
+  Body = {
+    "result" : "success",
+    "message" : null,
+    "data" : true
   ```
 
   
