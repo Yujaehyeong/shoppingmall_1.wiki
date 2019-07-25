@@ -492,25 +492,12 @@
   - ProductAPIController.java
 
   ```java
-  
-  ```
-
-  
-
-- **TC CODE** 
-
-  - ProductControllerTest.java
-
-  ```java
-  
-  ```
-
-  
-
-- 성공결과
-
-  ```json
-  
+  @ApiOperation(value = "상품이미지 추가하기")
+  	@RequestMapping(value="image/add", method=RequestMethod.POST)
+  	public JSONResult addImage(@RequestBody ProductImage productImage) {
+  		boolean addResult = productService.addImage(productImage);
+  		return JSONResult.success(addResult);
+  	}
   ```
 
   
@@ -538,25 +525,12 @@
   - ProductAPIController.java
 
   ```java
-  
-  ```
-
-  
-
-- **TC CODE** 
-
-  - ProductControllerTest.java
-
-  ```java
-  
-  ```
-
-  
-
-- 성공결과
-
-  ```json
-  
+  @ApiOperation(value = "상품이미지 삭제하기")
+  	@RequestMapping(value="image/remove/{imageNo}", method=RequestMethod.DELETE)
+  	public JSONResult removeImage(@PathVariable Long imageNo) {
+  		boolean removeResult = productService.removeImage(imageNo);
+  		return JSONResult.success(removeResult);
+  	}
   ```
 
   
@@ -584,25 +558,12 @@
   - ProductAPIController.java
 
   ```java
-  
-  ```
-
-  
-
-- **TC CODE** 
-
-  - ProductControllerTest.java
-
-  ```java
-  
-  ```
-
-  
-
-- 성공결과
-
-  ```json
-  
+  @ApiOperation(value = "상품옵션 추가하기")
+  	@RequestMapping(value="option/add", method=RequestMethod.POST)
+  	public JSONResult addOption(@RequestBody OptionVo optionVo) {
+  		boolean addResult = productService.addOption(optionVo);
+  		return JSONResult.success(addResult);
+  	}
   ```
 
   
@@ -630,28 +591,13 @@
   - ProductAPIController.java
 
   ```java
-  
+  @ApiOperation(value = "상품옵션 삭제하기")
+  	@RequestMapping(value="option/remove/{productNo}/{optionNo}/{optionValue}", method=RequestMethod.DELETE)
+  	public JSONResult removeOption( @PathVariable Long productNo , @PathVariable Long optionNo, @PathVariable String optionValue) {
+  		boolean removeResult = productService.removeOption(productNo, optionNo, optionValue);
+  		return JSONResult.success(removeResult);
+  	}
   ```
-
-  
-
-- **TC CODE** 
-
-  - ProductControllerTest.java
-
-  ```java
-  
-  ```
-
-  
-
-- 성공결과
-
-  ```json
-  
-  ```
-
-  
 
 ------
 
