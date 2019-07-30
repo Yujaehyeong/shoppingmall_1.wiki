@@ -193,7 +193,9 @@
   - GET
   - PARAMETER
     - keyword =  상품명
-    - categoryNo 
+    - categoryNo = 카테고리번호
+    - curpageNum = 현재페이지번호
+    - showProductNo = 보여줄 상품개수
 
 - **Response**
 
