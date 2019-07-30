@@ -535,13 +535,26 @@
   /** TODO Message - 상품삭제하기
   	  * 
   	  * 삭제 할 상품번호 productNo를 Long 형태의 파라미터로 받아서 사용한다.
-  	  * service 및 repository 구간의 메소드도 단순한 DELETE 형태의 메소드이다.  
+  	  * 상품이 삭제되면 그에 관련된 정보들이 삭제되어야 하기 때문에 service 구간에서 
+  	  * 옵션, 진열상품, 이미지를 삭제하는 메소드를 호출하여 모두삭제한다.
+  	  *   
   	  * */
   	@ApiOperation(value = "상품삭제하기")
   	@RequestMapping(value="/{productNo}", method=RequestMethod.DELETE)
   	public JSONResult remove(@PathVariable Long productNo) {
   		boolean removeResult = productService.remove(productNo);
   		return JSONResult.success(removeResult);
+  	}
+  ```
+
+  - ProductService.java
+
+  ```java
+  public boolean remove(Long productNo) {
+  		return 1==productDao.deleteOptionByProductNo(productNo) && 
+              1 == productDao.deleteDisplayedProductByProductNo(productNo)
+  				&& 1 == productDao.deleteImageByProductNo(productNo) && 
+              1 == productDao.deleteProduct(productNo);
   	}
   ```
 
