@@ -37,8 +37,15 @@
   - ProductAPIController.java
 
   ```java
-  @ApiOperation(value = "상품추가하기")
-  	@RequestMapping(value="/add", method=RequestMethod.POST)
+  /** TODO Message - 상품추가하기
+  	  * 
+  	  * 저장 할 json 형태의 데이터를 상품객체인 ProductVo 타입의 파라미터로 받아서 사용한다.
+  	  * ProductVo 객체에는 진열상품객체의 리스트인  displayedProducts, 옵션객체 리스트인 options,
+  	  * 이미지 객체 리스트인 productImages 필드가 존재한다. 
+  	  * 해당리스트들은 productService 객체에서 각각 DB와 연결된 insert 메소드를 호출하여 저장된다. 
+  	  * */
+  	@ApiOperation(value = "상품추가하기")
+  	@RequestMapping(value="", method=RequestMethod.POST)
   	public JSONResult add(@RequestBody ProductVo productVo) {
   		boolean addResult = productService.add(productVo);
   		
@@ -91,10 +98,13 @@
     ```java
     @Test
     	public void addProductTest() throws Exception {
-    
+    		
+    		// ProductVo 객체생성 및 데이터 세팅
     		ProductVo productVo = new ProductVo();
-    		productVo.setCode("P001PKT78");
-    		productVo.setName("슬라브티셔츠");
+    		productVo.setNo(13L);
+    		productVo.setCode("P001PHG");
+    		productVo.setName("댄디자켓");
+    		productVo.setCompleteCategory("상의/자켓");
     		productVo.setMaterial("나일론 100%");
     		productVo.setDescription("##%#%%#");
     		productVo.setDetailDescription("detail!@#!#!@");
@@ -111,18 +121,44 @@
     		productVo.setHits(219L);
     		productVo.setPreferenceScore(9);
     		productVo.setPostPriority(0);
-    		productVo.setCategoryNo(1L);
     		
+    		// 사전에 저장된 카테고리를 선택한 다음에 상품을 등록하기 때문에 카테고리 목록보기 api를 호출한다.
+    		ResultActions categoryResult = mockMvc.perform(get("/category/list", productVo)
+    				.contentType(MediaType.APPLICATION_JSON));
     		
-    		ResultActions resultActions = mockMvc
-    				.perform(post("/product/add", productVo)
-    						.contentType(MediaType.APPLICATION_JSON)
-    						.content(new Gson().toJson(productVo)));
+    		// 카테고리 목록보기 api의 호출결과를 Gson을 통해 원하는 데이터를 추출한다.
+    		String resultString = categoryResult.andReturn().getResponse().getContentAsString();
     		
-    		resultActions.andExpect(status().isOk())
-    		.andDo(print())
-    		.andExpect(jsonPath("$.result", is("success")));
+    		// json을 Obejct 형태로 변경하기 위한 Gson 객체생성 
+    		Gson gson = new Gson();
     		
+    		// 결과가 직접 선언한 JSONResult 클래스 형태의 Json String이기 때문에 JSONResult형태의 객체로 변환한다. 
+    		JSONResult jsonResult = gson.fromJson(resultString, JSONResult.class);
+    		
+    		// 카테고리형태의 List중 0번째 index에 해당하는 카테고리의 번호를 선택했다고 가정한 후, ProductVo에 저장한다.
+    		List<CategoryVo> list = gson.fromJson(gson.toJson(jsonResult.getData()),
+    				new TypeToken<List<CategoryVo>>() {}.getType());
+    		productVo.setCategoryNo(list.get(0).getNo());
+    		
+    		// 상품을 등록할때에는 진열상품, 옵션, 이미지 리스트도 같이 저장이 되기때문에 ProductVo 객체에 필요한 데이터를 저장한다.
+    		List<DisplayedProductVo> displayedProducts = new ArrayList<DisplayedProductVo>();
+    		displayedProducts.add(new DisplayedProductVo(null, "fdsfdsf123", "댄디자켓", "블랙/M", "d:/top/jacket/abc.jpg", 200,
+    				"N", 0, 52000, null));
+    		List<OptionVo> options = new ArrayList<OptionVo>();
+    		options.add(new OptionVo(null, "PHG", "색상", "블랙/화이트/오트밀", null));
+    		List<ProductImage> productImages = new ArrayList<ProductImage>();
+    		productImages.add(new ProductImage(null, "d:/top/jacket/abc.jpg", "Y", null));
+    		
+    		productVo.setDisplayedProducts(displayedProducts);
+    		productVo.setOptions(options);
+    		productVo.setProductImages(productImages);
+    		
+    		// POST 방식의 상품추가하기 API를 호출한다.
+    		ResultActions resultActions = mockMvc.perform(post("/product", productVo)
+    				.contentType(MediaType.APPLICATION_JSON).content(gson.toJson(productVo)));
+    		
+    		resultActions.andExpect(status().isOk()).andDo(print()).andExpect(jsonPath("$.result", is("success")));
+    
     	}
     ```
 
@@ -145,6 +181,153 @@
     
 
 
+
+------
+
+
+
+#### 상품목록보기 API
+
+- **Request**
+
+  - GET
+  - PARAMETER
+    - keyword =  상품명
+    - categoryNo 
+
+- **Response**
+
+  - 200: 성공
+
+    - "result" : "success"
+    - "message" : null
+
+    - "data" : [ {
+          "no" : 상품번호,
+          "code" : null,
+          "name" : "상품명",
+          "completeCategory" : "상품완성카테고리",
+          "material" : null,
+          "description" : null,
+          "detailDescription" : null,
+          "supplyPrice" : 0,
+          "consumerPrice" : 소비가격,
+          "manufacturer" : null,
+          "supplier" : null,
+          "home" : null,
+          "manufactureDate" : null,
+          "restockCheck" : null,
+          "purchaseCount" : null,
+          "displayCheck" : "Y/N",
+          "saleCheck" : "Y/N",
+          "hits" : null,
+          "preferenceScore" : 0,
+          "postPriority" : 0,
+          "regDate" : "상품등록일",
+          "categoryNo" : null,
+          "mainImage" : "상품대표이미지",
+          "displayedProducts" : null,
+          "options" : null,
+          "productImages" : null
+        }]
+
+- **동작코드**
+
+  - ProductAPIController.java
+
+  ```java
+  /** TODO Message - 상품목록보기
+  	  * 
+  	  * 검색 할 상품명에 포함되어있는 keyword, 카테고리번호인 categoryNo, 사용자가 클릭한 페이지번호인 curPageNum,
+  	  * 한페이지당 화면에 나타낼 상품의 개수인 showProductNum을 파라미터로 받아서 사용한다.
+  	  * 페이징 처리를 할 Paging 클래스를 이용하여 찾아올 상품들의 구간 및 개수를 설정한다.
+  	  * service 및 repository 구간의 메소드는 단순한 SELECT 형태의 메소드이다. 
+  	  * 보여줄 첫번째 상품의 인덱스와, 보여줄 개수를 인자로 넣어주면서 상품리스트를 찾아온다
+  	  * */
+  	@ApiOperation(value = "상품목록보기")
+  	@RequestMapping(value="/list/{keyword}/{categoryNo}/{curPageNum}/{showProductNum}", method=RequestMethod.GET)
+  	public JSONResult list(@PathVariable (value="keyword") String keyword,
+  			@PathVariable(value="categoryNo") Long categoryNo,
+  			@PathVariable(value="curPageNum") int curPageNum,
+  			@PathVariable(value="showProductNum") int showProductNum) {
+  		
+  		if("empty".equals(keyword)) keyword = "";
+  		
+  		Long productCount = productService.getProductCount(keyword, categoryNo);
+  		Paging paging = new Paging();
+  		paging.pagingSetting(productCount, showProductNum , curPageNum);
+  		
+  		List<ProductVo> list = productService.getSearchProductList(keyword, categoryNo, paging.getStartPageNum(), showProductNum);
+  		
+  		return JSONResult.success(list);
+  	}
+  ```
+
+  
+
+- **TC CODE** 
+
+  - ProductControllerTest.java
+
+  ```java
+  @Test
+  	public void getProductListTest() throws Exception {
+  		// 검색 조건에서 필요한 데이터 세팅
+  		String keyword = "댄디";
+  		Long categoryNoLong = 0L;
+  		int curPageNum = 1;
+  		int showProductNum = 5;
+  		
+  		// GET 방식의 상품목록보기 API를 호출한다.
+  		ResultActions resultActions = mockMvc
+  				.perform(get("/product/list/{keyword}/{categoryNo}/{curPageNum}/{showProductNum}",
+  						keyword, categoryNoLong, curPageNum, showProductNum)
+  						.contentType(MediaType.APPLICATION_JSON));
+  		
+  		resultActions.andExpect(status().isOk()).andDo(print()).andExpect(jsonPath("$.result", is("success")));
+  		
+  	}
+  ```
+
+  
+
+- 성공결과
+
+  ```json
+  Body = {
+    "result" : "success",
+    "message" : null,
+    "data" : [ {
+      "no" : 39,
+      "code" : null,
+      "name" : "댄디자켓",
+      "completeCategory" : "상의/자켓",
+      "material" : null,
+      "description" : null,
+      "detailDescription" : null,
+      "supplyPrice" : 0,
+      "consumerPrice" : 25000,
+      "manufacturer" : null,
+      "supplier" : null,
+      "home" : null,
+      "manufactureDate" : null,
+      "restockCheck" : null,
+      "purchaseCount" : null,
+      "displayCheck" : "Y",
+      "saleCheck" : "Y",
+      "hits" : null,
+      "preferenceScore" : 0,
+      "postPriority" : 0,
+      "regDate" : "2019-07-30 17:37:38.0",
+      "categoryNo" : null,
+      "mainImage" : "d:/top/jacket/abc.jpg",
+      "displayedProducts" : null,
+      "options" : null,
+      "productImages" : null
+    }]
+  ```
+
+  
 
 ------
 
@@ -216,6 +399,14 @@
   - ProductAPIController.java
 
   ```java
+  /** TODO Message - 상품정보보기
+  	  * 
+  	  * 상세정보를 확인할 상품번호 productNo를 Long 형태의 파라미터로 받아서 사용한다.
+  	  * service 및 repository 구간의 메소드도 단순한 READ 형태의 메소드이며
+  	  * DB에서 SELECT할 때, 진열상품객체의 리스트인  displayedProducts, 옵션객체 리스트인 options,
+  	  * 이미지 객체 리스트인 productImages를 mybatis의 ResultMap 기능으로 함께 읽어온다.
+  	  * 
+  	  * */
   	@ApiOperation(value = "상품정보보기")
   	@RequestMapping(value="/{productNo}", method=RequestMethod.GET)
   	public JSONResult get(@PathVariable Long productNo) {
@@ -233,13 +424,16 @@
   - ProductControllerTest.java
 
   ```java
-  	@Test
+  @Test
   	public void getProductTest() throws Exception {
-  
+  		
+  		// 상세보기를 할 상품번호 세팅
   		Long productNo = 1L;
   
+  		// GET 방식의 상품삭제하기 API를 호출한다.
   		ResultActions resultActions = mockMvc
-  				.perform(get("/product/{productNo}", productNo).contentType(MediaType.APPLICATION_JSON));
+  				.perform(get("/product/{productNo}",
+                               productNo).contentType(MediaType.APPLICATION_JSON));
   
   		resultActions.andExpect(status().isOk()).andDo(print()).andExpect(jsonPath("$.result", is("success")));
   
@@ -309,9 +503,11 @@
     }
   ```
 
-  
+
 
 ------
+
+
 
 
 
@@ -336,10 +532,14 @@
   - ProductAPIController.java
 
   ```java
-  @ApiOperation(value = "상품삭제하기")
-  	@RequestMapping(value="/remove/{productNo}", method=RequestMethod.DELETE)
+  /** TODO Message - 상품삭제하기
+  	  * 
+  	  * 삭제 할 상품번호 productNo를 Long 형태의 파라미터로 받아서 사용한다.
+  	  * service 및 repository 구간의 메소드도 단순한 DELETE 형태의 메소드이다.  
+  	  * */
+  	@ApiOperation(value = "상품삭제하기")
+  	@RequestMapping(value="/{productNo}", method=RequestMethod.DELETE)
   	public JSONResult remove(@PathVariable Long productNo) {
-  		
   		boolean removeResult = productService.remove(productNo);
   		return JSONResult.success(removeResult);
   	}
@@ -354,11 +554,13 @@
   ```java
   @Test
   	public void removeProductTest() throws Exception {
-  
+  		// 삭제할 상품번호 세팅
   		Long productNo = 41L;
-  		ResultActions resultActions = mockMvc
-  				.perform(delete("/product/remove/{productNo}", productNo).contentType(MediaType.APPLICATION_JSON));
   		
+  		// DELETE 방식의 상품상세보기 API를 호출한다.
+  		ResultActions resultActions = mockMvc
+  				.perform(delete("/product/{productNo}", productNo).contentType(MediaType.APPLICATION_JSON));
+  
   		resultActions.andExpect(status().isOk()).andDo(print()).andExpect(jsonPath("$.result", is("success")));
   
   	}
@@ -400,8 +602,14 @@
   - ProductAPIController.java
 
   ```java
-  @ApiOperation(value = "상품수정하기")
-  	@RequestMapping(value="/modify", method=RequestMethod.PUT)
+  /** TODO Message - 상품수정하기
+  	  * 
+  	  * json 형태의 데이터를 상품객체인 ProductVo 타입의 파라미터로 받아서 사용한다.
+  	  * service 및 repository 구간의 메소드도 단순한 UPDATE 형태의 메소드이다.  
+  	  * 
+  	  * */
+  	@ApiOperation(value = "상품수정하기")
+  	@RequestMapping(value="", method=RequestMethod.PUT)
   	public JSONResult modify(@RequestBody ProductVo productVo) {
   		boolean modifyResult = productService.modify(productVo);
   		return JSONResult.success(modifyResult);
@@ -596,6 +804,17 @@
   	public JSONResult removeOption( @PathVariable Long productNo , @PathVariable Long optionNo, @PathVariable String optionValue) {
   		boolean removeResult = productService.removeOption(productNo, optionNo, optionValue);
   		return JSONResult.success(removeResult);
+  	}
+  ```
+
+  
+
+  - ProductService
+
+  ```java
+  public boolean removeOption(Long productNo, Long optionNo, String optionValue) {
+  		return 1==productDao.deleteOptionByOptionNo(optionNo) && 
+  				1==productDao.deleteDisplayedProductByOption(productNo, optionValue);
   	}
   ```
 
