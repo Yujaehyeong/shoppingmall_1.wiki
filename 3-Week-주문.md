@@ -1,5 +1,3 @@
-
-
 # Shopping Mall 3rd Week -주문
 
 ------
@@ -8,7 +6,7 @@
 
 
 
-### 1.회원관련 기능
+### 1.주문관련 기능
 
 
 
@@ -48,28 +46,26 @@
   }
   ```
 
-  
-
   - OrderService.java
 
-    ```java
-    public boolean add(OrderVo orderVo) {
-    
-    		System.out.println(orderVo);
-    		if (1 == orderDao.insertOrder(orderVo)) {
-    			for (OrderProductVo orderProductVo : orderVo.getOrderProductVos()) {
-    				System.out.println(orderProductVo);
-    				if (orderDao.insertOrderProduct(orderProductVo) != 1)
-    					return false;
-    			}
-    		}else {
-    			return false;
-    		}
-    		return true;
-    	}
-    ```
+  ```java
+  public boolean add(OrderVo orderVo) {
+  
+  		System.out.println(orderVo);
+  		if (1 == orderDao.insertOrder(orderVo)) {
+  			for (OrderProductVo orderProductVo : orderVo.getOrderProductVos()) {
+  				System.out.println(orderProductVo);
+  				if (orderDao.insertOrderProduct(orderProductVo) != 1)
+  					return false;
+  			}
+  		}else {
+  			return false;
+  		}
+  		return true;
+  	}
+  ```
 
-    
+  
 
 - **TC CODE** 
 
@@ -130,60 +126,68 @@
     	}
     ```
 
-    
-
   - 성공결과
 
-    ```json
-    Body = {
-      "result" : "success",
-      "message" : null,
-      "data" : {
-        "no" : 1,
-        "orderNo" : "ASD123213",
-        "title" : "절개나시티 외 3개의 상품",
-        "description" : "절개나시티및  반팔티 청바지등",
-        "destination" : "서울시 관악구 봉천로 13길 1",
-        "detailAddress" : "105동 2103호",
-        "postalCode" : "380-1231",
-        "requirement" : "빠른배송 부탁드립니다.",
-        "phoneNumber" : "010-7754-3213",
-        "contact" : "010-7653-1141",
-        "email" : "abc@naver.com",
-        "password" : "주문123",
-        "orderStatus" : "주문",
-        "orderDate" : "2019-07-18",
-        "refundBank" : "기업은행",
-        "refundAccount" : "11085631432",
-        "totalPrice" : 78500,
-        "deliverStatus" : "배송준비중",
-        "deliverNumber" : "GYTD19434222AE",
-        "trackingNumber" : "S704549545123",
-        "completeDeliverDate" : null,
-        "userId" : "hgdkkk",
-        "orderProductVos" : [ {
-          "orderNo" : 1,
-          "displayedProductNo" : 1,
-          "amount" : 2,
-          "price" : 50000,
-          "displayedProductVo" : null,
-          "displayedProducts" : null
-        }, {
-          "orderNo" : 1,
-          "displayedProductNo" : 2,
-          "amount" : 1,
-          "price" : 38000,
-          "displayedProductVo" : null,
-          "displayedProducts" : null
-        } ]
-      }
-    ```
+  ```json
+  Body = {
+    "result" : "success",
+    "message" : null,
+    "data" : {
+      "no" : 1,
+      "orderNo" : "ASD123213",
+      "title" : "절개나시티 외 3개의 상품",
+      "description" : "절개나시티및  반팔티 청바지등",
+      "destination" : "서울시 관악구 봉천로 13길 1",
+      "detailAddress" : "105동 2103호",
+      "postalCode" : "380-1231",
+      "requirement" : "빠른배송 부탁드립니다.",
+      "phoneNumber" : "010-7754-3213",
+      "contact" : "010-7653-1141",
+      "email" : "abc@naver.com",
+      "password" : "주문123",
+      "orderStatus" : "주문",
+      "orderDate" : "2019-07-18",
+      "refundBank" : "기업은행",
+      "refundAccount" : "11085631432",
+      "totalPrice" : 78500,
+      "deliverStatus" : "배송준비중",
+      "deliverNumber" : "GYTD19434222AE",
+      "trackingNumber" : "S704549545123",
+      "completeDeliverDate" : null,
+      "userId" : "hgdkkk",
+      "orderProductVos" : [ {
+        "orderNo" : 1,
+        "displayedProductNo" : 1,
+        "amount" : 2,
+        "price" : 50000,
+        "displayedProductVo" : null,
+        "displayedProducts" : null
+      }, {
+        "orderNo" : 1,
+        "displayedProductNo" : 2,
+        "amount" : 1,
+        "price" : 38000,
+        "displayedProductVo" : null,
+        "displayedProducts" : null
+      } ]
+    }
+  ```
 
-    
+  
 
-    
+  #### 설계방식 및 이슈리스트           
 
-    
+  ```markdown
+  - 주문이 됐을때 진열상품과 주문_상품 연결되어 있기때문에 주문테이블과 주문_상품 테이블에 모두 INSERT 해준다. 
+  
+  - 주문_상품 테이블에 데이터가 들어왔을때 해당 진열상품의 번호를 이용하여 진열상품의 개수를 -1 해줄 계획이었지만, 쿼리문으로 처리하는 방식이 미숙하여 자바코드로 직접 처리해줄 예정이다.
+  ```
+
+  
+
+  
+
+  
 
 
 
@@ -268,7 +272,7 @@
 
   
 
-- 성공결과
+  - 성공결과
 
   ```json
   Body = {
@@ -299,6 +303,13 @@
       "userId" : null,
       "orderProductVos" : null
     }]
+  ```
+
+  #### 설계방식 및 이슈리스트           
+
+  ```markdown
+  - 주문목록을 보여줄때에는 주문테이블에 있는 데이터만 찾아와서 처리해줄 수 있기때문에 join없이 처리하였다.
+  - 주문 역시도 상황별로 DTO를 생성해주기에는 시간이 부족하다고 판단되어 OrderVo 하나만 사용하였다.
   ```
 
   
@@ -405,7 +416,7 @@
 
   
 
-- 성공결과
+  - 성공결과
 
   ```json
   Body = {
@@ -474,7 +485,21 @@
     }
   ```
 
+
+
+- #### 설계방식 및 이슈리스트           
+
+  ```markdown
+  - 주문상세보기를 할때에는 주문 - 주문_상품 - 진열상품 - 상품 테이블의 있는 데이터가 모두 필요하여 4개의 테이블을 join하였다. 
+  ```
+
   
+
+------
+
+
+
+
 
 ------
 
